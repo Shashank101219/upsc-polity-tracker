@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>UPSC Polity: 8-REVISION with DATE PLANNER | Prelims+Mains Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fefaf5;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 2rem 1rem;
+            color: #2c2b28;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            background: linear-gradient(135deg, #1e4a6b, #0f5c6b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .sub {
+            color: #1f6d49;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            border-bottom: 2px solid #d4e2d4;
+            display: inline-block;
+            padding-bottom: 0.25rem;
+        }
+
+        .badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+            margin: 1rem 0;
+        }
+
+        .badge {
+            background: white;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-left: 4px solid;
+        }
+
+        /* timeline master card with DATES */
+        .timeline-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.4rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid #e9e2d4;
+        }
+
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .rev-card {
+            background: #f8f6f2;
+            border-radius: 20px;
+            padding: 1rem;
+            text-align: center;
+            transition: all 0.1s;
+            border-top: 5px solid;
+        }
+
+        .rev-1 { border-top-color: #2c7da0; }
+        .rev-2 { border-top-color: #2a9d8f; }
+        .rev-3 { border-top-color: #e9c46a; }
+        .rev-4 { border-top-color: #f4a261; }
+        .rev-5 { border-top-color: #e76f51; }
+        .rev-6 { border-top-color: #9c89b8; }
+        .rev-7 { border-top-color: #ef476f; }
+        .rev-8 { border-top-color: #06d6a0; }
+
+        .rev-num-big {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .date-range {
+            font-family: monospace;
+            font-weight: bold;
+            background: #e9e2d4;
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            margin: 8px 0;
+        }
+
+        .strategy-note {
+            background: #e9f2ea;
+            padding: 8px 12px;
+            border-radius: 24px;
+            font-size: 0.8rem;
+            margin-top: 12px;
+        }
+
+        /* table styles */
+        .section-card {
+            background: white;
+            border-radius: 24px;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid #efe3d3;
+        }
+
+        .section-title {
+            background: #fefaf5;
+            padding: 1rem 1.5rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-bottom: 2px solid #f0e2d2;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 10px 6px;
+            background-color: #f7f2ea;
+            font-weight: 700;
+            color: #5e3a2e;
+            border-bottom: 1px solid #e8dccc;
+            position: sticky;
+            top: 0;
+        }
+
+        td {
+            padding: 10px 6px;
+            border-bottom: 1px solid #f2e8de;
+            vertical-align: middle;
+        }
+
+        .topic-cell {
+            font-weight: 500;
+            color: #2f2a24;
+        }
+
+        .rev-checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .rev-btn {
+            background: #f4ede5;
+            border-radius: 30px;
+            padding: 4px 8px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: 0.05s linear;
+        }
+
+        .rev-btn input {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: #1f6d49;
+            margin: 0;
+        }
+
+        .mains-tick {
+            background: #e9dfd3;
+            border-radius: 30px;
+            padding: 4px 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .progress-container {
+            margin: 1rem 1rem 1.5rem;
+        }
+
+        .progress-bar-bg {
+            background: #e2d5c8;
+            border-radius: 30px;
+            height: 12px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #2c7a47;
+            width: 0%;
+            height: 100%;
+            transition: width 0.2s;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .reset-btn {
+            background: #fff0e8;
+            border: 1px solid #e2cfbe;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #b33f22;
+            cursor: pointer;
+        }
+
+        .date-input-group {
+            background: #fef4e8;
+            border-radius: 16px;
+            padding: 0.8rem 1.2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .date-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .date-control label {
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        input[type="date"] {
+            padding: 6px 10px;
+            border-radius: 30px;
+            border: 1px solid #d4c9bc;
+            background: white;
+            font-family: monospace;
+        }
+
+        .update-dates-btn {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            margin: 2rem 0 1rem;
+            font-size: 0.7rem;
+            color: #7c6b58;
+        }
+        @media (max-width: 700px) {
+            .rev-btn { padding: 2px 5px; font-size: 0.65rem; }
+            th, td { padding: 6px 3px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>⚡ UPSC Polity: 8‑REVISION with START & END DATES</h1>
+        <div class="badge-group">
+            <span class="badge">📘 Prelims + Mains (GS2)</span>
+            <span class="badge">🎯 8 Active Revisions</span>
+            <span class="badge">📅 Customizable Date Planner</span>
+        </div>
+        <div class="sub">Plan each revision window · Track progress · Master Polity</div>
+    </div>
+
+    <!-- Master timeline with START and END dates (editable by user) -->
+    <div class="timeline-card">
+        <h3>⏳ 8‑REVISION TIMELINE (Set your own Start / End dates for each revision)</h3>
+        <div class="date-input-group" id="masterDatesPanel">
+            <div class="date-control">
+                <span style="font-weight:bold;">📅 Base start (1st Reading):</span>
+                <input type="date" id="baseStartDate" value="2025-04-01">
+            </div>
+            <button class="update-dates-btn" id="applyDatesBtn">📆 Apply & Generate Revision Windows</button>
+            <span style="font-size:0.7rem; color:#5e5b56;">⬇️ Below timeline shows calculated start/end for each revision</span>
+        </div>
+        <div id="dynamicTimelineGrid" class="timeline-grid">
+            <!-- dynamic timeline cards will appear here -->
+        </div>
+        <div class="strategy-note">
+            ✅ <strong>8-revision advantage:</strong> For Polity, 8 spaced revisions push retention above 95%. Each revision has a target start/end date — you can edit the master start date and all windows auto-update.
+        </div>
+    </div>
+
+    <div id="polity-tracker-app"></div>
+
+    <div class="progress-container">
+        <div class="stats-row">
+            <div><strong>📊 TOTAL PROGRESS</strong> <span id="globalPercent">0</span>% (1st Read + 8 Revisions + Mains)</div>
+            <button class="reset-btn" id="resetAllEightBtn">🗑️ Reset All Progress</button>
+        </div>
+        <div class="progress-bar-bg"><div class="progress-fill" id="globalFill"></div></div>
+        <div id="detailStats" style="margin-top: 8px; font-size:0.75rem; color:#5e4b38;"></div>
+    </div>
+    <footer>
+        🔁 Each topic: <strong>1st Reading + 8 Revisions (R1→R8) + Mains answer</strong> = 10 checkpoints.<br>
+        📅 Revision dates are calculated based on spaced repetition logic. You can change the base start date → all revision windows shift dynamically. Data auto-saves.
+    </footer>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // UPSC POLITY SYLLABUS (extensive) - 8 REVISIONS WITH DATE PLANNER
+    // --------------------------------------------------------------
+    const politySections = [
+        { name: "📜 Constitutional Framework", icon: "⚖️", topics: [
+            "Constituent Assembly & Making of Constitution",
+            "Preamble – values, objectives, amendability",
+            "Union & its Territory (Art 1-4)",
+            "Citizenship (Art 5-11) – CAA, Overseas Citizen",
+            "Fundamental Rights (Art 12-35) – features, exceptions",
+            "Directive Principles of State Policy (Art 36-51) & DPSP-FR conflict",
+            "Fundamental Duties (Art 51A)"
+        ]},
+        { name: "🏛️ Central & State Government", icon: "🏛️", topics: [
+            "President – election, powers, impeachment",
+            "Vice President & Governor – role and comparison",
+            "Parliament – Lok Sabha, Rajya Sabha, legislative procedure",
+            "Council of Ministers & Prime Minister – collective responsibility",
+            "State Legislature – Vidhan Sabha, Vidhan Parishad",
+            "Judiciary – Supreme Court, High Courts, District Courts",
+            "Judicial Review, Judicial Activism, PIL"
+        ]},
+        { name: "⚙️ Federalism & Local Governance", icon: "🌐", topics: [
+            "Centre-State legislative & administrative relations",
+            "Finance Commission & distribution of revenues (Art 280)",
+            "Inter-State relations – Inter-State Council, Zonal Councils",
+            "Panchayati Raj (73rd Amendment) – 3-tier system, PESA",
+            "Municipalities (74th Amendment) – types, Ward Committees",
+            "Special provisions for J&K (Art 370 – historical & current)",
+            "Special Category States & Fifth/Sixth Schedules"
+        ]},
+        { name: "🗳️ Constitutional & Non-Constitutional Bodies", icon: "📌", topics: [
+            "Election Commission – powers, conduct of elections",
+            "UPSC, SPSC, Joint Commission – recruitment role",
+            "CAG – audit reports, accountability",
+            "NITI Aayog vs Planning Commission",
+            "NHRC, SHRC, Central Information Commission (RTI)",
+            "NCSC, NCST, NCW, Lokpal & Lokayukta"
+        ]},
+        { name: "📖 Important Amendments & Schedules", icon: "📜", topics: [
+            "Major Amendments – 1st, 24th, 42nd, 44th, 73rd, 74th, 101st (GST)",
+            "Basic Structure Doctrine – Kesavananda Bharati case",
+            "Schedules 1 to 12 – territories, salaries, oaths, anti-defection",
+            "Anti-Defection Law (10th Schedule) – provisions & exceptions"
+        ]},
+        { name: "⚖️ Governance & Social Justice (Mains GS2)", icon: "🤝", topics: [
+            "Citizen Charters, Transparency & Accountability",
+            "Right to Information (RTI) Act, 2005 – challenges",
+            "E-governance – NeGP, Digital India, service delivery",
+            "Pressure groups, NGOs, and civil society roles",
+            "Social Justice – Welfare schemes for SC/ST/OBC, Minorities",
+            "Women & Child development – laws & policies",
+            "Statutory bodies: NCW, NCPCR"
+        ]},
+        { name: "🌍 Indian Polity – Contemporary Issues", icon: "🌏", topics: [
+            "Electoral Reforms – NOTA, EVM, campaign finance",
+            "Criminal Justice System reforms, Fast Track Courts",
+            "Role of NITI Aayog in cooperative federalism",
+            "Comparative framework – UK, US, India",
+            "Recent SC judgments – Art 21, privacy, hate speech"
+        ]}
+    ];
+
+    // ---------- HELPER: Spaced intervals (days after 1st reading start)
+    function getRevisionWindows(startDateObj) {
+        // intervals in days from the START of 1st reading (R0)
+        // R0: day 0 (startDate)
+        // R1: day 4-7   (active recall)
+        // R2: day 10-12
+        // R3: day 18-20
+        // R4: day 30-32
+        // R5: day 45-48
+        // R6: day 65-68
+        // R7: day 90-94
+        // R8: day 110-115
+        const intervals = [
+            { name: "1st READING (R0)", startDay: 0, endDay: 3, type: "read" },
+            { name: "Revision 1", startDay: 4, endDay: 7, type: "rev" },
+            { name: "Revision 2", startDay: 10, endDay: 12, type: "rev" },
+            { name: "Revision 3", startDay: 18, endDay: 20, type: "rev" },
+            { name: "Revision 4", startDay: 30, endDay: 32, type: "rev" },
+            { name: "Revision 5", startDay: 45, endDay: 48, type: "rev" },
+            { name: "Revision 6", startDay: 65, endDay: 68, type: "rev" },
+            { name: "Revision 7", startDay: 90, endDay: 94, type: "rev" },
+            { name: "Revision 8", startDay: 110, endDay: 115, type: "rev" }
+        ];
+        const baseDate = new Date(startDateObj);
+        return intervals.map(interval => {
+            let start = new Date(baseDate);
+            start.setDate(baseDate.getDate() + interval.startDay);
+            let end = new Date(baseDate);
+            end.setDate(baseDate.getDate() + interval.endDay);
+            const formatYMD = (d) => d.toISOString().split('T')[0];
+            return {
+                label: interval.name,
+                startDate: formatYMD(start),
+                endDate: formatYMD(end),
+                startDayOffset: interval.startDay,
+                endDayOffset: interval.endDay,
+                revIndex: interval.type === 'rev' ? parseInt(interval.name.split(' ')[1]) : 0
+            };
+        });
+    }
+
+    let currentBaseDate = "2025-04-01";
+    let revisionWindows = [];
+
+    function updateTimelineDisplay() {
+        const baseDateObj = new Date(currentBaseDate);
+        if (isNaN(baseDateObj.getTime())) return;
+        revisionWindows = getRevisionWindows(baseDateObj);
+        const gridDiv = document.getElementById('dynamicTimelineGrid');
+        if (!gridDiv) return;
+        gridDiv.innerHTML = '';
+        revisionWindows.forEach((win, idx) => {
+            let cardClass = idx === 0 ? 'rev-1' : `rev-${idx}`;
+            let displayNum = win.label === "1st READING (R0)" ? "📖 R0" : `#${win.revIndex}`;
+            gridDiv.innerHTML += `
+                <div class="rev-card ${cardClass}">
+                    <div class="rev-num-big">${displayNum}</div>
+                    <strong>${win.label}</strong>
+                    <div class="date-range">📅 ${win.startDate} → ${win.endDate}</div>
+                    <span style="font-size:0.7rem;">Day ${win.startDayOffset} to ${win.endDayOffset}</span>
+                </div>
+            `;
+        });
+    }
+
+    // -------- Tracker: each topic stores firstReading + revisions[8] + mainsDone ----------
+    function buildEightRevTracker() {
+        let tracker = {};
+        let idx = 0;
+        for (let sec of politySections) {
+            for (let topic of sec.topics) {
+                let key = `${idx}-${topic}`;
+                tracker[key] = {
+                    firstReading: false,
+                    revisions: [false, false, false, false, false, false, false, false], // R1..R8
+                    mainsDone: false,
+                    topicText: topic,
+                    sectionName: sec.name
+                };
+                idx++;
+            }
+        }
+        return tracker;
+    }
+
+    const STORAGE_KEY = "upsc_polity_8revisions_dates_tracker";
+    let trackerData = {};
+
+    function loadData() {
+        let saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+            try {
+                let parsed = JSON.parse(saved);
+                let valid = true;
+                for (let k in parsed) {
+                    if (parsed[k].firstReading === undefined) valid = false;
+                    if (!parsed[k].revisions || parsed[k].revisions.length !== 8) valid = false;
+                    if (parsed[k].mainsDone === undefined) valid = false;
+                }
+                if (valid) trackerData = parsed;
+                else trackerData = buildEightRevTracker();
+            } catch(e) { trackerData = buildEightRevTracker(); }
+        } else {
+            trackerData = buildEightRevTracker();
+        }
+        let fresh = buildEightRevTracker();
+        for (let key in fresh) {
+            if (!trackerData[key]) trackerData[key] = fresh[key];
+        }
+        // load saved base date if exists
+        let savedDate = localStorage.getItem("polity_base_date");
+        if (savedDate && !isNaN(new Date(savedDate).getTime())) currentBaseDate = savedDate;
+        else currentBaseDate = "2025-04-01";
+        document.getElementById('baseStartDate').value = currentBaseDate;
+        saveData();
+    }
+
+    function saveData() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(trackerData));
+        localStorage.setItem("polity_base_date", currentBaseDate);
+        updateStatsAndRender();
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function renderApp() {
+        const container = document.getElementById('polity-tracker-app');
+        if (!container) return;
+        let html = '';
+        let topicCounter = 0;
+        for (let sec of politySections) {
+            html += `<div class="section-card">
+                        <div class="section-title"><span>${sec.icon}</span> ${sec.name}</div>
+                        <table>
+                            <thead>
+                                <tr><th style="width:35%">📌 Topic (GS2)</th>
+                                   <th style="width:12%">📘 1st Read</th>
+                                   <th style="width:40%">🔄 8 Revisions (R1→R8)</th>
+                                   <th style="width:13%">✍️ Mains</th>
+                                </tr>
+                            </thead>
+                            <tbody>`;
+            for (let topic of sec.topics) {
+                let key = `${topicCounter}-${topic}`;
+                let data = trackerData[key];
+                if (!data) {
+                    data = { firstReading: false, revisions: Array(8).fill(false), mainsDone: false, topicText: topic };
+                    trackerData[key] = data;
+                }
+                let firstChecked = data.firstReading ? 'checked' : '';
+                let firstHtml = `<label style="background:#e6f0ea; border-radius:30px; padding:4px 12px; display:inline-flex; gap:6px;"><input type="checkbox" class="first-read-cb" data-key="${key}" ${firstChecked}> <span>📖 R0</span></label>`;
+                
+                let revsHtml = `<div class="rev-checkbox-group">`;
+                for (let r = 0; r < 8; r++) {
+                    let checkedAttr = data.revisions[r] ? 'checked' : '';
+                    revsHtml += `<label class="rev-btn"><input type="checkbox" class="rev-cb" data-key="${key}" data-revidx="${r}" ${checkedAttr}> <span>R${r+1}</span></label>`;
+                }
+                revsHtml += `</div>`;
+                
+                let mainsChecked = data.mainsDone ? 'checked' : '';
+                let mainsHtml = `<label class="mains-tick"><input type="checkbox" class="mains-cb" data-key="${key}" ${mainsChecked}> 🧠 Q</label>`;
+                
+                html += `<tr>
+                            <td class="topic-cell">${escapeHtml(topic)}</td>
+                            <td style="text-align:center">${firstHtml}</td>
+                            <td>${revsHtml}</td>
+                            <td style="text-align:center">${mainsHtml}</td>
+                          </tr>`;
+                topicCounter++;
+            }
+            html += `</tbody>${"</table>"}</div>`;
+        }
+        container.innerHTML = html;
+        attachEvents();
+    }
+
+    function attachEvents() {
+        document.querySelectorAll('.first-read-cb').forEach(cb => {
+            cb.removeEventListener('change', handleFirstRead);
+            cb.addEventListener('change', handleFirstRead);
+        });
+        document.querySelectorAll('.rev-cb').forEach(cb => {
+            cb.removeEventListener('change', handleRevChange);
+            cb.addEventListener('change', handleRevChange);
+        });
+        document.querySelectorAll('.mains-cb').forEach(cb => {
+            cb.removeEventListener('change', handleMains);
+            cb.addEventListener('change', handleMains);
+        });
+    }
+
+    function handleFirstRead(e) {
+        let key = e.target.getAttribute('data-key');
+        if (trackerData[key]) {
+            trackerData[key].firstReading = e.target.checked;
+            saveData();
+        }
+    }
+    function handleRevChange(e) {
+        let key = e.target.getAttribute('data-key');
+        let revIdx = parseInt(e.target.getAttribute('data-revidx'), 10);
+        if (trackerData[key] && !isNaN(revIdx)) {
+            trackerData[key].revisions[revIdx] = e.target.checked;
+            saveData();
+        }
+    }
+    function handleMains(e) {
+        let key = e.target.getAttribute('data-key');
+        if (trackerData[key]) {
+            trackerData[key].mainsDone = e.target.checked;
+            saveData();
+        }
+    }
+
+    function computeProgress() {
+        let totalTopics = 0;
+        for (let sec of politySections) totalTopics += sec.topics.length;
+        const totalCheckpoints = totalTopics * 10;
+        let completed = 0;
+        for (let key in trackerData) {
+            let t = trackerData[key];
+            if (t.firstReading) completed++;
+            for (let r of t.revisions) if (r) completed++;
+            if (t.mainsDone) completed++;
+        }
+        let percent = totalCheckpoints === 0 ? 0 : Math.floor((completed / totalCheckpoints) * 100);
+        return { percent, completed, totalCheckpoints };
+    }
+
+    function updateStatsAndRender() {
+        let { percent, completed, totalCheckpoints } = computeProgress();
+        let percentSpan = document.getElementById('globalPercent');
+        if (percentSpan) percentSpan.innerText = percent;
+        let fillDiv = document.getElementById('globalFill');
+        if (fillDiv) fillDiv.style.width = percent + '%';
+        let detailSpan = document.getElementById('detailStats');
+        if (detailSpan) {
+            detailSpan.innerHTML = `✅ ${completed} of ${totalCheckpoints} tasks (1st read + 8 revs per topic + Mains).<br> 🎯 Follow the timeline above for each revision window.`;
+        }
+        renderApp();
+    }
+
+    function resetAll() {
+        if (confirm("⚠️ RESET ALL: erase 1st reading, all 8 revisions & mains answers for Polity?")) {
+            trackerData = buildEightRevTracker();
+            saveData();
+            updateStatsAndRender();
+        }
+    }
+
+    // Date change handler
+    function applyNewDates() {
+        let newBase = document.getElementById('baseStartDate').value;
+        if (newBase && !isNaN(new Date(newBase).getTime())) {
+            currentBaseDate = newBase;
+            localStorage.setItem("polity_base_date", currentBaseDate);
+            updateTimelineDisplay();
+            saveData(); // just persist date, also re-render stats
+            updateStatsAndRender();
+        } else {
+            alert("Please select a valid start date");
+        }
+    }
+
+    // initial load
+    loadData();
+    updateTimelineDisplay();
+    updateStatsAndRender();
+
+    document.getElementById('resetAllEightBtn')?.addEventListener('click', resetAll);
+    document.getElementById('applyDatesBtn')?.addEventListener('click', applyNewDates);
+    window.addEventListener('storage', (e) => {
+        if (e.key === STORAGE_KEY || e.key === "polity_base_date") {
+            loadData();
+            updateTimelineDisplay();
+            updateStatsAndRender();
+        }
+    });
+</script>
+</body>
+</html>
